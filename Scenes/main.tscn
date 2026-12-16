@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://byhmtwao6a0u1"]
+
+[ext_resource type="Texture2D" uid="uid://byerjqcs2nblk" path="res://assets/background.png" id="1_jjgbg"]
+
+[node name="Main" type="Node" unique_id=1273196163]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=762594130]
+position = Vector2(579.00006, 322.00003)
+scale = Vector2(2.404708, 2.6113281)
+texture = ExtResource("1_jjgbg")
