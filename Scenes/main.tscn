@@ -1,10 +1,45 @@
 [gd_scene format=3 uid="uid://byhmtwao6a0u1"]
 
+[ext_resource type="Script" uid="uid://bubv5isqxn5wn" path="res://Scenes/main.gd" id="1_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://byerjqcs2nblk" path="res://assets/background.png" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://deicynh870xx5" path="res://Scenes/pipe.tscn" id="2_kry3j"]
+[ext_resource type="PackedScene" uid="uid://b37cxvs2u81b" path="res://Scenes/cat.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://ijib5sm5u3go" path="res://Scenes/ground.tscn" id="4_jjvhh"]
 
 [node name="Main" type="Node" unique_id=1273196163]
+script = ExtResource("1_bo1nx")
+pipe_scene = ExtResource("2_kry3j")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=762594130]
 position = Vector2(579.00006, 322.00003)
 scale = Vector2(2.404708, 2.6113281)
 texture = ExtResource("1_jjgbg")
+
+[node name="cat" parent="." unique_id=1987795579 instance=ExtResource("3_8gbba")]
+
+[node name="Ground" parent="." unique_id=677373528 instance=ExtResource("4_jjvhh")]
+z_index = 10
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=455327979]
+wait_time = 1.4
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=655265947]
+z_index = 4
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.5
+offset_right = 106.0
+offset_bottom = 41.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 45
+text = "Score: 0"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Ground" to="." method="_on_ground_body_entered"]
+[connection signal="hit" from="Ground" to="." method="_on_ground_hit"]
+[connection signal="hit" from="Ground" to="cat" method="_on_ground_hit"]
+[connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]

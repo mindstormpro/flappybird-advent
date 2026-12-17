@@ -32,10 +32,10 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_kpqtj")
+"texture": ExtResource("2_5t05w")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_5t05w")
+"texture": ExtResource("1_kpqtj")
 }, {
 "duration": 1.0,
 "texture": ExtResource("3_761eg")
@@ -115,17 +115,21 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_va67h"]
-radius = 60.0
-height = 198.0
+radius = 26.0
+height = 80.0
 
 [node name="cat" type="CharacterBody2D" unique_id=1987795579]
 script = ExtResource("1_5t05w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=134266828]
+position = Vector2(1, -1)
+scale = Vector2(0.35156247, 0.3515625)
 sprite_frames = SubResource("SpriteFrames_u06v5")
 animation = &"spin"
+frame = 8
+frame_progress = 0.23603584
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=538606672]
-position = Vector2(3, 6)
+position = Vector2(2, 6)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_va67h")
